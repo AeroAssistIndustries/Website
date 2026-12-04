@@ -53,7 +53,7 @@ section.wrap{padding-top:34px}
 <header class="top wrap">
   <div class="brand"><svg class="i"><use href="#globe"/></svg>Digital Mondo</div>
   <h1>How the business runs, start to finish.</h1>
-  <p>Six steps take a client from first call to paid and looked after. All of it runs on three devices and AI.</p>
+  <p>Six steps take a client from free audit to paid and looked after. All of it runs on three devices and AI. Prices are per month, as listed on the site.</p>
   <div class="kit">
     <div><svg class="i"><use href="#phone"/></svg>Phone</div>
     <div><svg class="i"><use href="#tablet"/></svg>Tablet</div>
@@ -64,25 +64,81 @@ section.wrap{padding-top:34px}
 
 <style>
 .steps{display:grid;grid-template-columns:1fr;gap:10px;list-style:none;margin:0;padding:0}
-.step{position:relative;display:flex;gap:14px;align-items:flex-start;background:var(--panel);border:1px solid var(--line);border-radius:14px;padding:16px}
+.step{background:var(--panel);border:1px solid var(--line);border-radius:14px;padding:18px 16px;display:flex;flex-direction:column;gap:12px}
+.step header{display:flex;gap:14px;align-items:center}
 .step .ic{width:48px;height:48px;border-radius:12px;border:1px solid var(--silver);display:grid;place-items:center;flex:none}
-.step.hero{background:var(--ink);color:var(--bg);border-color:var(--ink)}
-.step.hero .ic{border-color:var(--bg)}
-.step.hero p,.step.hero .n{color:#3a3b40}
-.n{font-family:var(--display);font-size:11.5px;letter-spacing:.22em;color:var(--dim)}
-.step h3{font-size:19px;margin:1px 0 4px}
-.step p{color:var(--silver);font-size:14.5px}
-@media(min-width:760px){.steps{grid-template-columns:repeat(3,1fr)}.step{flex-direction:column}}
+.step.hero{border-color:var(--ink)}
+.step.hero .ic{background:var(--ink);color:var(--bg);border-color:var(--ink)}
+.n{font-family:var(--display);font-size:11.5px;letter-spacing:.2em;color:var(--dim);text-transform:uppercase}
+.step h3{font-size:20px;margin-top:1px}
+.step>p{color:var(--silver);font-size:15px}
+.who{margin:0;display:grid;grid-template-columns:1fr 1fr;gap:10px}
+.who div{border-top:1px solid var(--line);padding-top:8px}
+dt{font-family:var(--display);font-size:10.5px;letter-spacing:.22em;text-transform:uppercase;color:var(--dim)}
+dd{margin:2px 0 0;font-size:14px}
+.facts{list-style:none;margin:0;padding:0;display:grid;gap:6px;font-size:14px}
+.facts li{display:flex;gap:10px;align-items:baseline;border-top:1px solid var(--line);padding-top:6px}
+.facts b{font-family:var(--display);font-weight:500;white-space:nowrap;min-width:5.2em}
+.facts span{color:var(--silver)}
+.chips{display:flex;flex-wrap:wrap;gap:6px;margin-top:auto}
+.chips span{font-size:12px;border:1px solid var(--line);border-radius:99px;padding:3px 10px;color:var(--silver)}
+@media(min-width:760px){.steps{grid-template-columns:1fr 1fr}}
 </style>
 <section class="wrap">
   <div class="eyebrow">The six steps</div>
   <ol class="steps">
-    <li class="step"><span class="ic"><svg class="i"><use href="#chat"/></svg></span><div><span class="n">STEP 1 · PHONE</span><h3>Free audit call</h3><p>A business reaches out. You talk for 15 minutes and learn what they need.</p></div></li>
-    <li class="step"><span class="ic"><svg class="i"><use href="#plan"/></svg></span><div><span class="n">STEP 2 · LAPTOP</span><h3>Pick a plan</h3><p>AI writes a one page proposal from your notes. Each service starts at $250 a month.</p></div></li>
-    <li class="step"><span class="ic"><svg class="i"><use href="#card"/></svg></span><div><span class="n">STEP 3 · TABLET</span><h3>Sign and pay</h3><p>They sign on a screen and pay by card through one link. After that the card bills itself every month.</p></div></li>
-    <li class="step"><span class="ic"><svg class="i"><use href="#form"/></svg></span><div><span class="n">STEP 4 · PHONE</span><h3>Onboarding</h3><p>The client fills in one short form: logo, colors, photos, logins and goals.</p></div></li>
-    <li class="step hero"><span class="ic"><svg class="i"><use href="#ai"/></svg></span><div><span class="n">STEP 5 · LAPTOP + AI</span><h3>AI does the work</h3><p>AI drafts the whole month. You approve it. It goes out on schedule without you.</p></div></li>
-    <li class="step"><span class="ic"><svg class="i"><use href="#chart"/></svg></span><div><span class="n">STEP 6 · LAPTOP</span><h3>Report and renew</h3><p>AI builds a one page report. You send it, check in, and the month starts again at step 5.</p></div></li>
+    <li class="step">
+      <header><span class="ic"><svg class="i"><use href="#chat"/></svg></span><div><span class="n">Step 1 · Week 1</span><h3>Free audit and call</h3></div></header>
+      <p>A business asks for the free audit through the website form, a DM or a referral. They get a short report: what is working, what is missing and three quick wins. Then you walk them through it on a call.</p>
+      <dl class="who"><div><dt>AI does</dt><dd>Reviews their Google profile, website, social pages and reviews, then drafts the audit.</dd></div><div><dt>You do</dt><dd>Check the audit, send it and lead the call.</dd></div></dl>
+      <div class="chips"><span>Phone</span><span>Laptop</span><span>AI</span></div>
+    </li>
+    <li class="step">
+      <header><span class="ic"><svg class="i"><use href="#plan"/></svg></span><div><span class="n">Step 2 · Same call</span><h3>Pick a plan</h3></div></header>
+      <p>You recommend a package and a price based on the audit. Every service has three levels, and combining services lowers the price.</p>
+      <ul class="facts">
+        <li><b>3 levels</b><span>Essentials, Growth and Pro for each service</span></li>
+        <li><b>$595</b><span>All-in-One Starter: a light version of all four services</span></li>
+        <li><b>Combos</b><span>10% off with 2 services, 15% with 3, 20% with all 4</span></li>
+        <li><b>Yearly</b><span>12 months for the price of 10</span></li>
+      </ul>
+      <dl class="who"><div><dt>AI does</dt><dd>Writes the one page proposal from the audit and your call notes.</dd></div><div><dt>You do</dt><dd>Choose the level that fits and send it.</dd></div></dl>
+      <div class="chips"><span>Laptop</span><span>Tablet</span><span>AI</span></div>
+    </li>
+    <li class="step">
+      <header><span class="ic"><svg class="i"><use href="#card"/></svg></span><div><span class="n">Step 3 · When they say yes</span><h3>Sign and pay</h3></div></header>
+      <p>They sign a short agreement on a screen. Stripe emails the invoice and they pay online. The first month is paid before any work starts.</p>
+      <ul class="facts">
+        <li><b>$0</b><span>setup fee on monthly plans</span></li>
+        <li><b>Pay by</b><span>card or bank transfer (ACH) through Stripe</span></li>
+        <li><b>Billing</b><span>monthly, in advance; Stripe sends each new invoice for you</span></li>
+        <li><b>Term</b><span>month to month, 30 days' notice to stop. Website Growth and Pro run 12 months because the new site has no build fee.</span></li>
+        <li><b>Example</b><span>Social, SEO and Reputation at Growth level: $1,650, or $1,400 a month as a combo</span></li>
+      </ul>
+      <div class="chips"><span>Tablet</span><span>Phone</span><span>Stripe</span></div>
+    </li>
+    <li class="step">
+      <header><span class="ic"><svg class="i"><use href="#form"/></svg></span><div><span class="n">Step 4 · Week 2</span><h3>Kickoff</h3></div></header>
+      <p>One hour with the client to learn their goals, their customers and how they talk. You collect logins, photos and brand files. Every account stays in the client's name.</p>
+      <dl class="who"><div><dt>AI does</dt><dd>Turns the session notes into a brand cheat sheet it follows for every piece of work.</dd></div><div><dt>You do</dt><dd>Run the session and gather the files.</dd></div></dl>
+      <div class="chips"><span>Phone</span><span>Laptop</span><span>AI</span></div>
+    </li>
+    <li class="step hero">
+      <header><span class="ic"><svg class="i"><use href="#ai"/></svg></span><div><span class="n">Step 5 · Weeks 2 to 4, then every month</span><h3>AI does the work</h3></div></header>
+      <p>First comes setup: profiles cleaned up, post templates designed, the review system switched on. Then the first content calendar goes to the client for approval, and the weekly rhythm begins.</p>
+      <ul class="facts">
+        <li><b>Draft</b><span>AI creates the month: posts, captions, graphics, Google posts, review replies, site updates</span></li>
+        <li><b>Approve</b><span>You review it on the tablet, then the client signs off on the calendar</span></li>
+        <li><b>Publish</b><span>Scheduled once, it goes out on its own through the month</span></li>
+      </ul>
+      <div class="chips"><span>Laptop</span><span>Tablet</span><span>AI</span></div>
+    </li>
+    <li class="step">
+      <header><span class="ic"><svg class="i"><use href="#chart"/></svg></span><div><span class="n">Step 6 · Month 2 onward</span><h3>Report and refine</h3></div></header>
+      <p>The client gets a monthly report showing what went out and how it did. In month 3 you look at what is working together and adjust the plan.</p>
+      <dl class="who"><div><dt>AI does</dt><dd>Builds the report from the month's numbers and suggests what to change.</dd></div><div><dt>You do</dt><dd>Send it, check in, and offer the next level when it makes sense.</dd></div></dl>
+      <div class="chips"><span>Laptop</span><span>Phone</span><span>AI</span></div>
+    </li>
   </ol>
 </section>
 
@@ -91,38 +147,57 @@ section.wrap{padding-top:34px}
 .s{background:var(--panel);border:1px solid var(--line);border-radius:14px;padding:18px 16px;display:flex;flex-direction:column;gap:12px}
 .s header{display:flex;align-items:center;gap:12px}
 .s .ic{width:52px;height:52px;border-radius:50%;background:var(--ink);color:var(--bg);display:grid;place-items:center;flex:none}
-.s h3{font-size:19px;line-height:1.2}
-.s small{display:block;font-family:var(--display);font-size:12px;letter-spacing:.14em;color:var(--silver);text-transform:uppercase;margin-top:2px}
-.s dl{margin:0;display:grid;gap:8px}
-.s dt{font-family:var(--display);font-size:10.5px;letter-spacing:.22em;text-transform:uppercase;color:var(--dim)}
-.s dd{margin:0;font-size:14.5px}
-.chips{display:flex;flex-wrap:wrap;gap:6px;margin-top:auto}
-.chips span{font-size:12px;border:1px solid var(--line);border-radius:99px;padding:3px 10px;color:var(--silver)}
-@media(min-width:620px){.svc{grid-template-columns:1fr 1fr}}
-@media(min-width:940px){.svc{grid-template-columns:repeat(4,1fr)}}
+.s h3{font-size:20px;line-height:1.2}
+.s small{display:block;color:var(--silver);font-size:14px;margin-top:2px}
+.lv{list-style:none;margin:0;padding:0;display:grid;gap:0;font-size:14px}
+.lv li{display:grid;grid-template-columns:5.6em 3.6em 1fr;gap:8px;align-items:baseline;border-top:1px solid var(--line);padding:7px 0}
+.lv b{font-family:var(--display);font-weight:500}
+.lv em{font-style:normal;font-variant-numeric:tabular-nums;color:var(--ink)}
+.lv span{color:var(--silver)}
+@media(min-width:760px){.svc{grid-template-columns:1fr 1fr}}
 </style>
 <section class="wrap">
   <div class="eyebrow">The four services, and who does what</div>
   <div class="svc">
     <article class="s">
-      <header><span class="ic"><svg class="i"><use href="#social"/></svg></span><div><h3>Social Media</h3><small>From $250 / month</small></div></header>
-      <dl><div><dt>AI does</dt><dd>Writes the posts and captions and designs the graphics for the month.</dd></div><div><dt>You do</dt><dd>Approve the month and press schedule.</dd></div></dl>
+      <header><span class="ic"><svg class="i"><use href="#social"/></svg></span><div><h3>Social Media Management</h3><small>A steady, on-brand feed that gives people a reason to visit.</small></div></header>
+      <ul class="lv">
+        <li><b>Essentials</b><em>$250</em><span>1 platform, 8 posts a month</span></li>
+        <li><b>Growth</b><em>$650</em><span>2 platforms, 12 posts and 2 Reels</span></li>
+        <li><b>Pro</b><em>$1,500</em><span>3 platforms, 20 posts and 4 Reels, daily care</span></li>
+      </ul>
+      <dl class="who"><div><dt>AI does</dt><dd>Writes captions and hashtags, designs the posts, plans the Reels, drafts comment and DM replies.</dd></div><div><dt>You do</dt><dd>Approve the calendar, schedule it, send replies.</dd></div></dl>
       <div class="chips"><span>Instagram</span><span>Facebook</span><span>TikTok</span><span>LinkedIn</span></div>
     </article>
     <article class="s">
-      <header><span class="ic"><svg class="i"><use href="#pin"/></svg></span><div><h3>Local SEO</h3><small>From $250 / month</small></div></header>
-      <dl><div><dt>AI does</dt><dd>Writes the profile updates, keywords and weekly Google posts.</dd></div><div><dt>You do</dt><dd>Check them and publish to the client's profile.</dd></div></dl>
-      <div class="chips"><span>Google Search</span><span>Google Maps</span><span>Business Profile</span></div>
+      <header><span class="ic"><svg class="i"><use href="#pin"/></svg></span><div><h3>Local SEO</h3><small>Show up when people nearby search on Google, Maps and AI assistants.</small></div></header>
+      <ul class="lv">
+        <li><b>Essentials</b><em>$250</em><span>Google profile and 10 directories</span></li>
+        <li><b>Growth</b><em>$600</em><span>On-page SEO, 25 directories, 1 article</span></li>
+        <li><b>Pro</b><em>$1,200</em><span>2 articles, links, technical and AI search</span></li>
+      </ul>
+      <dl class="who"><div><dt>AI does</dt><dd>Writes the profile text, Google posts, service pages and articles, and tracks the keywords.</dd></div><div><dt>You do</dt><dd>Check them and publish to the client's profile and site.</dd></div></dl>
+      <div class="chips"><span>Google Search</span><span>Google Maps</span><span>Business Profile</span><span>Directories</span></div>
     </article>
     <article class="s">
-      <header><span class="ic"><svg class="i"><use href="#star"/></svg></span><div><h3>Reputation</h3><small>From $250 / month</small></div></header>
-      <dl><div><dt>AI does</dt><dd>Drafts a reply to every review and the messages that ask for new ones.</dd></div><div><dt>You do</dt><dd>Read each reply and post it.</dd></div></dl>
-      <div class="chips"><span>Google reviews</span><span>Facebook reviews</span></div>
+      <header><span class="ic"><svg class="i"><use href="#star"/></svg></span><div><h3>Reputation Management</h3><small>More genuine reviews, and a thoughtful reply to every one.</small></div></header>
+      <ul class="lv">
+        <li><b>Essentials</b><em>$250</em><span>Replies to 30 reviews, alerts</span></li>
+        <li><b>Growth</b><em>$400</em><span>Unlimited replies and review requests</span></li>
+        <li><b>Pro</b><em>$750</em><span>3 locations, showcase, sentiment report</span></li>
+      </ul>
+      <dl class="who"><div><dt>AI does</dt><dd>Drafts a reply to each review and writes the review request messages and QR cards.</dd></div><div><dt>You do</dt><dd>Read each reply and post it. Negative ones within 24 hours.</dd></div></dl>
+      <div class="chips"><span>Google</span><span>Facebook</span><span>Yelp</span></div>
     </article>
     <article class="s">
-      <header><span class="ic"><svg class="i"><use href="#web"/></svg></span><div><h3>Websites</h3><small>From $250 / month</small></div></header>
-      <dl><div><dt>AI does</dt><dd>Builds the pages, writes the copy and makes the monthly updates.</dd></div><div><dt>You do</dt><dd>Review it with the client and say go live.</dd></div></dl>
-      <div class="chips"><span>New site</span><span>Updates</span><span>Hosting</span></div>
+      <header><span class="ic"><svg class="i"><use href="#web"/></svg></span><div><h3>Websites</h3><small>A fast, mobile-friendly site that turns visitors into calls and bookings.</small></div></header>
+      <ul class="lv">
+        <li><b>Essentials</b><em>$250</em><span>Hosting, security, 1 hour of updates</span></li>
+        <li><b>Growth</b><em>$500</em><span>New 5-page site, 2 hours of updates</span></li>
+        <li><b>Pro</b><em>$1,000</em><span>Up to 12 pages, booking, monthly landing page</span></li>
+      </ul>
+      <dl class="who"><div><dt>AI does</dt><dd>Builds the pages, writes the copy and makes the monthly updates.</dd></div><div><dt>You do</dt><dd>Review it with the client and say go live.</dd></div></dl>
+      <div class="chips"><span>New site</span><span>Updates</span><span>Hosting</span><span>Booking</span></div>
     </article>
   </div>
 </section>
@@ -135,13 +210,14 @@ section.wrap{padding-top:34px}
 .ring{display:flex;align-items:center;gap:8px;flex-wrap:wrap;font-family:var(--display);font-size:12.5px;letter-spacing:.14em;text-transform:uppercase}
 .ring span{border:1px solid var(--line);border-radius:99px;padding:6px 13px;background:var(--bg)}
 .ring i{font-style:normal;color:var(--dim)}
+.box p{font-size:15px}
 </style>
 <section class="loop wrap">
   <div class="eyebrow">Every month after the first</div>
   <div class="box">
     <h2>Steps 1 to 4 happen once. Then each client is a short loop.</h2>
     <div class="ring"><span>AI drafts</span><i>→</i><span>You approve</span><i>→</i><span>It publishes</span><i>→</i><span>Report</span><i>↻</i></div>
-    <p>The card bills itself, the posts go out on their own, and your time goes to conversations and approvals.</p>
+    <p>Stripe sends the invoice, the posts go out on their own, and your time goes to conversations and approvals. If a client ever stops, you hand over everything you made and their logins.</p>
   </div>
 </section>
 
