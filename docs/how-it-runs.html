@@ -4,168 +4,146 @@
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width, initial-scale=1">
 <meta name="robots" content="noindex, nofollow">
-<title>Digital Mondo Route Map</title>
+<title>How Digital Mondo Runs</title>
 <link href="https://fonts.googleapis.com/css2?family=Jost:wght@400;500;600&family=Figtree:wght@400;500;600&display=swap" rel="stylesheet">
 <style>
-/* Plan: one black/white/silver world (the Digital Mondo look). A single vertical route line with stops, a glowing marker travels it. Sticky tool bar lights up the device in use. */
+/* Plan: one black/white/silver world. Three plain blocks read top to bottom: the six steps, the four services, the monthly loop. No motion. */
 :root{--bg:#0b0b0c;--panel:#151517;--line:#2c2c30;--silver:#a9abb2;--dim:#74767d;--ink:#f4f4f5;--display:"Jost","Futura","Trebuchet MS",sans-serif;--body:"Figtree","Helvetica Neue",Arial,sans-serif;color-scheme:dark}
 *{box-sizing:border-box}
 html,body{margin:0}
-body{background:var(--bg);color:var(--ink);font-family:var(--body);font-size:16px;line-height:1.5;background-image:radial-gradient(#1d1d20 1px,transparent 1px);background-size:22px 22px}
+body{background:var(--bg);color:var(--ink);font-family:var(--body);font-size:16px;line-height:1.5}
 h1,h2,h3{font-family:var(--display);font-weight:500;text-wrap:balance;margin:0}
-.wrap{max-width:640px;margin:0 auto;padding:0 20px}
-button{font:inherit;color:inherit}
-:focus-visible{outline:2px solid var(--ink);outline-offset:3px}
-@media (prefers-reduced-motion:reduce){*,*::before,*::after{animation:none!important;transition:none!important}}
+p{margin:0}
+.wrap{max-width:980px;margin:0 auto;padding:0 20px}
+svg.i{width:26px;height:26px;fill:none;stroke:currentColor;stroke-width:1.5;stroke-linecap:round;stroke-linejoin:round;flex:none}
+.eyebrow{font-family:var(--display);font-size:12px;letter-spacing:.34em;text-transform:uppercase;color:var(--silver);display:flex;align-items:center;gap:12px;margin:0 0 16px}
+.eyebrow::after{content:"";flex:1;height:1px;background:var(--line)}
+section.wrap{padding-top:34px}
 </style>
 </head>
 <body>
 
+<svg width="0" height="0" style="position:absolute" aria-hidden="true">
+  <symbol id="phone" viewBox="0 0 24 24"><rect x="7" y="2.5" width="10" height="19" rx="2.2"/><path d="M10.5 18.5h3"/></symbol>
+  <symbol id="tablet" viewBox="0 0 24 24"><rect x="4" y="2.5" width="16" height="19" rx="2.2"/><path d="M10.5 18.5h3"/></symbol>
+  <symbol id="laptop" viewBox="0 0 24 24"><rect x="4.5" y="4.5" width="15" height="10.5" rx="1.5"/><path d="M2 18.5h20"/></symbol>
+  <symbol id="ai" viewBox="0 0 24 24"><path d="M11 3l2 5.5 5.500 2-5.500 2L11 18l-2-5.500-5.500-2L9 8.500z"/><path d="M19 15.500v4M17 17.500h4"/></symbol>
+  <symbol id="chat" viewBox="0 0 24 24"><path d="M4 5.500h16v10.500H10l-4.500 3.500V16H4z"/><path d="M8 9.500h8M8 12.500h5"/></symbol>
+  <symbol id="plan" viewBox="0 0 24 24"><rect x="5" y="3" width="14" height="18" rx="1.800"/><path d="M8.500 8h7M8.500 12h7M8.500 16h4"/></symbol>
+  <symbol id="card" viewBox="0 0 24 24"><rect x="2.500" y="5.500" width="19" height="13" rx="2"/><path d="M2.500 10h19M6 15h4"/></symbol>
+  <symbol id="form" viewBox="0 0 24 24"><rect x="5" y="4.500" width="14" height="16.500" rx="1.800"/><path d="M9 4.500V3h6v1.500M8.500 10.500l1.500 1.500 2.500-3M8.500 16h7M14.500 11h1"/></symbol>
+  <symbol id="chart" viewBox="0 0 24 24"><path d="M4 20h16M7 20v-6M12 20V6M17 20v-9"/></symbol>
+  <symbol id="social" viewBox="0 0 24 24"><rect x="3.500" y="3.500" width="17" height="17" rx="4"/><path d="M12 16.500s-4-2.400-4-5.200a2.200 2.200 0 014-1.200 2.200 2.200 0 014 1.200c0 2.800-4 5.200-4 5.200z"/></symbol>
+  <symbol id="pin" viewBox="0 0 24 24"><path d="M12 21s-6.500-6-6.500-11a6.500 6.500 0 0113 0c0 5-6.500 11-6.500 11z"/><circle cx="12" cy="10" r="2.300"/></symbol>
+  <symbol id="star" viewBox="0 0 24 24"><path d="M12 3.500l2.600 5.400 5.900.8-4.300 4.100 1 5.900L12 17l-5.200 2.700 1-5.900-4.300-4.100 5.900-.8z"/></symbol>
+  <symbol id="web" viewBox="0 0 24 24"><rect x="3" y="4.500" width="18" height="15" rx="2"/><path d="M3 9h18M6 6.800h.01M8.500 6.800h.01M7 13h6M7 16h10"/></symbol>
+  <symbol id="globe" viewBox="0 0 24 24"><circle cx="12" cy="12" r="10"/><ellipse cx="12" cy="12" rx="4.400" ry="10"/><path d="M2 12h20M4 6.500h16M4 17.500h16"/></symbol>
+</svg>
+
 <style>
-.top{padding:36px 0 22px}
+.top.wrap{padding-top:36px}
 .brand{font-family:var(--display);letter-spacing:.42em;font-size:12px;color:var(--silver);text-transform:uppercase;display:flex;align-items:center;gap:10px}
-.brand svg{width:22px;height:22px;flex:none}
-.top h1{font-size:clamp(30px,8vw,44px);line-height:1.08;margin:18px 0 12px;letter-spacing:-.01em}
-.top p{color:var(--silver);margin:0;max-width:34em}
+.brand svg{width:22px;height:22px;stroke-width:1.2}
+.top h1{font-size:clamp(30px,7vw,46px);line-height:1.08;margin:18px 0 10px;letter-spacing:-.01em}
+.top p{color:var(--silver);max-width:36em}
+.kit{display:grid;grid-template-columns:repeat(4,1fr);gap:8px;margin-top:22px;max-width:460px}
+.kit div{display:flex;flex-direction:column;align-items:center;gap:5px;padding:12px 4px;border:1px solid var(--line);border-radius:12px;background:var(--panel);font-family:var(--display);font-size:11px;letter-spacing:.16em;text-transform:uppercase;color:var(--silver)}
+.kit div:last-child{background:var(--ink);color:var(--bg);border-color:var(--ink)}
 </style>
 <header class="top wrap">
-  <div class="brand">
-    <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.2"><circle cx="12" cy="12" r="10"/><ellipse cx="12" cy="12" rx="4.4" ry="10"/><path d="M2 12h20M4 6.5h16M4 17.5h16"/></svg>
-    Digital Mondo
+  <div class="brand"><svg class="i"><use href="#globe"/></svg>Digital Mondo</div>
+  <h1>How the business runs, start to finish.</h1>
+  <p>Six steps take a client from first call to paid and looked after. All of it runs on three devices and AI.</p>
+  <div class="kit">
+    <div><svg class="i"><use href="#phone"/></svg>Phone</div>
+    <div><svg class="i"><use href="#tablet"/></svg>Tablet</div>
+    <div><svg class="i"><use href="#laptop"/></svg>Laptop</div>
+    <div><svg class="i"><use href="#ai"/></svg>AI</div>
   </div>
-  <h1>Karla, here is the whole business on one map.</h1>
-  <p>Ten stops take a client from first hello to paid and happy. You run it from a phone, a tablet and a laptop. AI does the heavy writing and designing. You do the talking, the deciding and the approving.</p>
 </header>
 
 <style>
-.tools{position:sticky;top:0;z-index:5;background:rgba(11,11,12,.92);backdrop-filter:blur(8px);border-top:1px solid var(--line);border-bottom:1px solid var(--line)}
-.tools .wrap{display:flex;align-items:center;gap:8px;padding-top:10px;padding-bottom:10px}
-.tool{flex:1;display:flex;flex-direction:column;align-items:center;gap:4px;padding:8px 2px;border:1px solid var(--line);border-radius:10px;color:var(--dim);font-size:11px;letter-spacing:.14em;text-transform:uppercase;font-family:var(--display);transition:all .45s}
-.tool svg{width:24px;height:24px}
-.tool.on{color:#0b0b0c;background:var(--ink);border-color:var(--ink);box-shadow:0 0 22px rgba(255,255,255,.28)}
-.play{flex:none;width:46px;height:58px;border-radius:10px;border:1px solid var(--silver);background:transparent;cursor:pointer;display:grid;place-items:center}
-.play svg{width:18px;height:18px}
+.steps{display:grid;grid-template-columns:1fr;gap:10px;list-style:none;margin:0;padding:0}
+.step{position:relative;display:flex;gap:14px;align-items:flex-start;background:var(--panel);border:1px solid var(--line);border-radius:14px;padding:16px}
+.step .ic{width:48px;height:48px;border-radius:12px;border:1px solid var(--silver);display:grid;place-items:center;flex:none}
+.step.hero{background:var(--ink);color:var(--bg);border-color:var(--ink)}
+.step.hero .ic{border-color:var(--bg)}
+.step.hero p,.step.hero .n{color:#3a3b40}
+.n{font-family:var(--display);font-size:11.5px;letter-spacing:.22em;color:var(--dim)}
+.step h3{font-size:19px;margin:1px 0 4px}
+.step p{color:var(--silver);font-size:14.5px}
+@media(min-width:760px){.steps{grid-template-columns:repeat(3,1fr)}.step{flex-direction:column}}
 </style>
-<div class="tools">
-  <div class="wrap">
-    <div class="tool" data-t="phone"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.5"><rect x="7" y="2.5" width="10" height="19" rx="2.2"/><path d="M10.5 18.5h3"/></svg>Phone</div>
-    <div class="tool" data-t="tablet"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.5"><rect x="4" y="2.5" width="16" height="19" rx="2.2"/><path d="M10.5 18.5h3"/></svg>Tablet</div>
-    <div class="tool" data-t="laptop"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.5"><rect x="4.5" y="4.5" width="15" height="10.5" rx="1.5"/><path d="M2 18.5h20"/></svg>Laptop</div>
-    <div class="tool" data-t="ai"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.5"><path d="M12 3l1.9 5.1L19 10l-5.1 1.9L12 17l-1.9-5.1L5 10l5.1-1.9z"/><path d="M19 16.5v4M17 18.5h4"/></svg>AI</div>
-    <button class="play" id="play" aria-label="Pause the tour"><svg id="playIcon" viewBox="0 0 24 24" fill="currentColor"><path d="M7 5h3.5v14H7zM13.5 5H17v14h-3.5z"/></svg></button>
-  </div>
-</div>
+<section class="wrap">
+  <div class="eyebrow">The six steps</div>
+  <ol class="steps">
+    <li class="step"><span class="ic"><svg class="i"><use href="#chat"/></svg></span><div><span class="n">STEP 1 · PHONE</span><h3>Free audit call</h3><p>A business reaches out. You talk for 15 minutes and learn what they need.</p></div></li>
+    <li class="step"><span class="ic"><svg class="i"><use href="#plan"/></svg></span><div><span class="n">STEP 2 · LAPTOP</span><h3>Pick a plan</h3><p>AI writes a one page proposal from your notes. Each service starts at $250 a month.</p></div></li>
+    <li class="step"><span class="ic"><svg class="i"><use href="#card"/></svg></span><div><span class="n">STEP 3 · TABLET</span><h3>Sign and pay</h3><p>They sign on a screen and pay by card through one link. After that the card bills itself every month.</p></div></li>
+    <li class="step"><span class="ic"><svg class="i"><use href="#form"/></svg></span><div><span class="n">STEP 4 · PHONE</span><h3>Onboarding</h3><p>The client fills in one short form: logo, colors, photos, logins and goals.</p></div></li>
+    <li class="step hero"><span class="ic"><svg class="i"><use href="#ai"/></svg></span><div><span class="n">STEP 5 · LAPTOP + AI</span><h3>AI does the work</h3><p>AI drafts the whole month. You approve it. It goes out on schedule without you.</p></div></li>
+    <li class="step"><span class="ic"><svg class="i"><use href="#chart"/></svg></span><div><span class="n">STEP 6 · LAPTOP</span><h3>Report and renew</h3><p>AI builds a one page report. You send it, check in, and the month starts again at step 5.</p></div></li>
+  </ol>
+</section>
 
 <style>
-.route{position:relative;padding:26px 0 10px}
-.track,.fill{position:absolute;left:19px;top:0;width:2px;border-radius:2px}
-.track{bottom:0;background:repeating-linear-gradient(var(--line) 0 6px,transparent 6px 12px)}
-.fill{height:0;background:linear-gradient(var(--silver),var(--ink));transition:height .9s cubic-bezier(.6,0,.2,1)}
-.marker{position:absolute;left:11px;top:-9px;width:18px;height:18px;border-radius:50%;background:var(--ink);box-shadow:0 0 0 5px rgba(255,255,255,.14),0 0 26px 6px rgba(255,255,255,.45);transition:transform .9s cubic-bezier(.6,0,.2,1);z-index:2;animation:pulse 1.8s ease-in-out infinite}
-@keyframes pulse{50%{box-shadow:0 0 0 9px rgba(255,255,255,.07),0 0 34px 10px rgba(255,255,255,.5)}}
-.zone{margin:26px 0 12px 48px;font-family:var(--display);font-size:12px;letter-spacing:.34em;text-transform:uppercase;color:var(--silver);display:flex;align-items:center;gap:12px}
-.zone::after{content:"";flex:1;height:1px;background:var(--line)}
-.zone:first-of-type{margin-top:0}
-.stop{position:relative;display:block;width:100%;text-align:left;background:none;border:0;padding:0 0 14px 48px;cursor:pointer}
-.dot{position:absolute;left:12px;top:20px;width:16px;height:16px;border-radius:50%;background:var(--bg);border:2px solid var(--dim);transition:all .4s}
-.stop.done .dot{border-color:var(--ink);background:var(--silver)}
-.card{background:var(--panel);border:1px solid var(--line);border-radius:14px;padding:14px 16px;transition:border-color .45s,background .45s,transform .45s}
-.stop.active .card{border-color:var(--ink);background:#1c1c1f;transform:translateX(4px)}
-.num{font-family:var(--display);font-size:12px;letter-spacing:.2em;color:var(--dim)}
-.stop.active .num{color:var(--ink)}
-.card h3{font-size:20px;margin:2px 0 6px}
-.card p{margin:0;color:var(--silver);font-size:15px}
-.split{display:grid;grid-template-columns:1fr 1fr;gap:8px;margin-top:12px}
-.split div{border-top:1px solid var(--line);padding-top:8px;font-size:13.5px;color:var(--ink)}
-.split b{display:block;font-family:var(--display);font-weight:500;font-size:10.5px;letter-spacing:.22em;text-transform:uppercase;color:var(--dim);margin-bottom:2px}
-.uses{display:flex;gap:6px;flex-wrap:wrap;margin-top:10px}
-.uses span{font-size:11px;letter-spacing:.12em;text-transform:uppercase;font-family:var(--display);border:1px solid var(--line);border-radius:99px;padding:2px 9px;color:var(--silver)}
+.svc{display:grid;grid-template-columns:1fr;gap:10px}
+.s{background:var(--panel);border:1px solid var(--line);border-radius:14px;padding:18px 16px;display:flex;flex-direction:column;gap:12px}
+.s header{display:flex;align-items:center;gap:12px}
+.s .ic{width:52px;height:52px;border-radius:50%;background:var(--ink);color:var(--bg);display:grid;place-items:center;flex:none}
+.s h3{font-size:19px;line-height:1.2}
+.s small{display:block;font-family:var(--display);font-size:12px;letter-spacing:.14em;color:var(--silver);text-transform:uppercase;margin-top:2px}
+.s dl{margin:0;display:grid;gap:8px}
+.s dt{font-family:var(--display);font-size:10.5px;letter-spacing:.22em;text-transform:uppercase;color:var(--dim)}
+.s dd{margin:0;font-size:14.5px}
+.chips{display:flex;flex-wrap:wrap;gap:6px;margin-top:auto}
+.chips span{font-size:12px;border:1px solid var(--line);border-radius:99px;padding:3px 10px;color:var(--silver)}
+@media(min-width:620px){.svc{grid-template-columns:1fr 1fr}}
+@media(min-width:940px){.svc{grid-template-columns:repeat(4,1fr)}}
 </style>
-<main class="wrap">
-  <div class="route" id="route">
-    <div class="track"></div><div class="fill" id="fill"></div><div class="marker" id="marker"></div>
-
-    <div class="zone">Part 1 · The sale</div>
-    <button class="stop" data-dev="phone ai"><span class="dot"></span><div class="card"><span class="num">STOP 01</span><h3>A business reaches out</h3><p>A message on Instagram, a referral, or the form on the website. It lands on your phone.</p><div class="split"><div><b>You</b>Reply and book a call</div><div><b>AI</b>Drafts a friendly reply for you</div></div><div class="uses"><span>Phone</span><span>AI</span></div></div></button>
-    <button class="stop" data-dev="phone ai"><span class="dot"></span><div class="card"><span class="num">STOP 02</span><h3>A 15 minute call</h3><p>You ask what they want more of: customers, followers, bookings. You listen. That is the whole call.</p><div class="split"><div><b>You</b>Talk and take quick notes</div><div><b>AI</b>Turns your notes into a clean summary</div></div><div class="uses"><span>Phone</span><span>AI</span></div></div></button>
-    <button class="stop" data-dev="laptop tablet ai"><span class="dot"></span><div class="card"><span class="num">STOP 03</span><h3>The proposal</h3><p>One page: what you will do each month and what it costs. Show it on the tablet or send it as a link.</p><div class="split"><div><b>You</b>Pick the package, check the price</div><div><b>AI</b>Writes the proposal from the call summary</div></div><div class="uses"><span>Laptop</span><span>Tablet</span><span>AI</span></div></div></button>
-
-    <div class="zone">Part 2 · Getting paid</div>
-    <button class="stop" data-dev="tablet phone"><span class="dot"></span><div class="card"><span class="num">STOP 04</span><h3>They say yes and sign</h3><p>A short agreement they sign with a finger, on your tablet in person or on their own phone.</p><div class="split"><div><b>You</b>Send the agreement</div><div><b>AI</b>Fills in their name, package and dates</div></div><div class="uses"><span>Tablet</span><span>Phone</span></div></div></button>
-    <button class="stop" data-dev="phone"><span class="dot"></span><div class="card"><span class="num">STOP 05</span><h3>They pay</h3><p>You text a payment link. They pay by card. The money goes to the Digital Mondo bank account, and the same card is billed every month after that.</p><div class="split"><div><b>You</b>Send one link, one time</div><div><b>Automatic</b>Monthly billing and receipts</div></div><div class="uses"><span>Phone</span></div></div></button>
-
-    <div class="zone">Part 3 · Doing the work</div>
-    <button class="stop" data-dev="phone laptop"><span class="dot"></span><div class="card"><span class="num">STOP 06</span><h3>Kickoff</h3><p>The client fills in a short form: their logo, colors, photos, logins and what they want to be known for.</p><div class="split"><div><b>You</b>Send the form, say welcome</div><div><b>AI</b>Reads the answers and builds a brand cheat sheet</div></div><div class="uses"><span>Phone</span><span>Laptop</span></div></div></button>
-    <button class="stop" data-dev="laptop ai"><span class="dot"></span><div class="card"><span class="num">STOP 07</span><h3>AI drafts the month</h3><p>A full month of posts, captions, graphics and ad copy, written in the client's voice in one sitting.</p><div class="split"><div><b>You</b>Tell AI the client and the goal</div><div><b>AI</b>Creates the whole month of content</div></div><div class="uses"><span>Laptop</span><span>AI</span></div></div></button>
-    <button class="stop" data-dev="tablet"><span class="dot"></span><div class="card"><span class="num">STOP 08</span><h3>You review and approve</h3><p>Swipe through on the tablet. Keep what is good, ask AI to redo what is not. Your eye is what the client is paying for.</p><div class="split"><div><b>You</b>Approve, then get the client's OK</div><div><b>AI</b>Makes the changes in seconds</div></div><div class="uses"><span>Tablet</span></div></div></button>
-    <button class="stop" data-dev="laptop"><span class="dot"></span><div class="card"><span class="num">STOP 09</span><h3>Schedule it once</h3><p>Load the approved month into a scheduler. Posts go out on their own, every day, on every platform.</p><div class="split"><div><b>You</b>Press schedule</div><div><b>Automatic</b>Posting for the next 30 days</div></div><div class="uses"><span>Laptop</span></div></div></button>
-
-    <div class="zone">Part 4 · Keeping the client</div>
-    <button class="stop" data-dev="laptop phone ai"><span class="dot"></span><div class="card"><span class="num">STOP 10</span><h3>The monthly report</h3><p>One page showing what went out and how it did. You send it with a short note. Their card renews, and next month starts again at Stop 07.</p><div class="split"><div><b>You</b>Send it and check in</div><div><b>AI</b>Builds the report from the numbers</div></div><div class="uses"><span>Laptop</span><span>Phone</span><span>AI</span></div></div></button>
-  </div>
-</main>
-
-<style>
-.loop{margin:14px auto 56px;padding-top:0}
-.loopbox{border:1px solid var(--silver);border-radius:16px;padding:22px 20px;background:linear-gradient(160deg,#1b1b1e,#101012)}
-.loopbox h2{font-size:24px;margin-bottom:8px}
-.loopbox p{margin:0 0 16px;color:var(--silver)}
-.ring{display:flex;align-items:center;gap:6px;flex-wrap:wrap;font-family:var(--display);font-size:12px;letter-spacing:.14em;text-transform:uppercase}
-.ring span{border:1px solid var(--line);border-radius:99px;padding:5px 11px;background:var(--bg)}
-.ring i{font-style:normal;color:var(--dim)}
-.tally{display:grid;grid-template-columns:1fr 1fr;gap:10px;margin-top:18px}
-.tally div{border-top:1px solid var(--line);padding-top:10px;font-size:14.5px}
-.tally b{display:block;font-family:var(--display);font-weight:500;font-size:11px;letter-spacing:.22em;text-transform:uppercase;color:var(--dim);margin-bottom:4px}
-</style>
-<section class="loop wrap">
-  <div class="loopbox">
-    <h2>After month one, each client is a four stop loop.</h2>
-    <p>The sale and the payment setup happen once. Every month after that is the same short circle, and the card bills itself.</p>
-    <div class="ring"><span>Draft</span><i>→</i><span>Approve</span><i>→</i><span>Schedule</span><i>→</i><span>Report</span><i>↻</i></div>
-    <div class="tally">
-      <div><b>Your part</b>Conversations, choosing the package, approving the work, sending the report.</div>
-      <div><b>AI and automation</b>Replies, proposals, a month of content, edits, posting, billing, reports.</div>
-    </div>
+<section class="wrap">
+  <div class="eyebrow">The four services, and who does what</div>
+  <div class="svc">
+    <article class="s">
+      <header><span class="ic"><svg class="i"><use href="#social"/></svg></span><div><h3>Social Media</h3><small>From $250 / month</small></div></header>
+      <dl><div><dt>AI does</dt><dd>Writes the posts and captions and designs the graphics for the month.</dd></div><div><dt>You do</dt><dd>Approve the month and press schedule.</dd></div></dl>
+      <div class="chips"><span>Instagram</span><span>Facebook</span><span>TikTok</span><span>LinkedIn</span></div>
+    </article>
+    <article class="s">
+      <header><span class="ic"><svg class="i"><use href="#pin"/></svg></span><div><h3>Local SEO</h3><small>From $250 / month</small></div></header>
+      <dl><div><dt>AI does</dt><dd>Writes the profile updates, keywords and weekly Google posts.</dd></div><div><dt>You do</dt><dd>Check them and publish to the client's profile.</dd></div></dl>
+      <div class="chips"><span>Google Search</span><span>Google Maps</span><span>Business Profile</span></div>
+    </article>
+    <article class="s">
+      <header><span class="ic"><svg class="i"><use href="#star"/></svg></span><div><h3>Reputation</h3><small>From $250 / month</small></div></header>
+      <dl><div><dt>AI does</dt><dd>Drafts a reply to every review and the messages that ask for new ones.</dd></div><div><dt>You do</dt><dd>Read each reply and post it.</dd></div></dl>
+      <div class="chips"><span>Google reviews</span><span>Facebook reviews</span></div>
+    </article>
+    <article class="s">
+      <header><span class="ic"><svg class="i"><use href="#web"/></svg></span><div><h3>Websites</h3><small>From $250 / month</small></div></header>
+      <dl><div><dt>AI does</dt><dd>Builds the pages, writes the copy and makes the monthly updates.</dd></div><div><dt>You do</dt><dd>Review it with the client and say go live.</dd></div></dl>
+      <div class="chips"><span>New site</span><span>Updates</span><span>Hosting</span></div>
+    </article>
   </div>
 </section>
 
-<script>
-(function(){
-  var route=document.getElementById('route'),stops=[].slice.call(route.querySelectorAll('.stop')),
-      fill=document.getElementById('fill'),marker=document.getElementById('marker'),
-      tools=[].slice.call(document.querySelectorAll('.tool')),play=document.getElementById('play'),icon=document.getElementById('playIcon'),
-      reduce=window.matchMedia('(prefers-reduced-motion: reduce)').matches,i=-1,timer=null,playing=false,
-      PAUSE='<path d="M7 5h3.5v14H7zM13.5 5H17v14h-3.5z"/>',PLAY='<path d="M8 5l11 7-11 7z"/>';
-  function place(){
-    if(i<0)return;
-    var y=stops[i].offsetTop+28;
-    fill.style.height=y+'px';marker.style.transform='translateY('+y+'px)';
-  }
-  function go(n,scroll){
-    i=n;
-    stops.forEach(function(s,k){s.classList.toggle('active',k===i);s.classList.toggle('done',k<i)});
-    var dev=stops[i].getAttribute('data-dev').split(' ');
-    tools.forEach(function(t){t.classList.toggle('on',dev.indexOf(t.getAttribute('data-t'))>-1)});
-    place();
-    if(scroll)stops[i].scrollIntoView({behavior:reduce?'auto':'smooth',block:'center'});
-  }
-  function setPlaying(p){
-    playing=p;clearInterval(timer);
-    icon.innerHTML=p?PAUSE:PLAY;play.setAttribute('aria-label',p?'Pause the tour':'Play the tour');
-    if(p)timer=setInterval(function(){go((i+1)%stops.length,true)},3600);
-  }
-  stops.forEach(function(s,k){s.addEventListener('click',function(){setPlaying(false);go(k,false)})});
-  play.addEventListener('click',function(){if(!playing){go((i+1)%stops.length,true)}setPlaying(!playing)});
-  window.addEventListener('resize',place);
-  go(0,false);
-  if(document.fonts&&document.fonts.ready)document.fonts.ready.then(place);
-  /* start the tour on the first touch or scroll so the opening screen is not yanked away on load */
-  if(reduce){setPlaying(false)}else{
-    icon.innerHTML=PLAY;play.setAttribute('aria-label','Play the tour');
-    var started=false,kick=function(){if(started)return;started=true;setTimeout(function(){if(!playing&&i===0)setPlaying(true)},1400)};
-    setTimeout(kick,2500);
-  }
-})();
-</script>
+<style>
+.loop.wrap{padding-bottom:56px}
+.box{border:1px solid var(--silver);border-radius:16px;padding:22px 20px;background:linear-gradient(160deg,#1b1b1e,#101012);display:grid;gap:16px}
+.box h2{font-size:23px}
+.box p{color:var(--silver);max-width:40em}
+.ring{display:flex;align-items:center;gap:8px;flex-wrap:wrap;font-family:var(--display);font-size:12.5px;letter-spacing:.14em;text-transform:uppercase}
+.ring span{border:1px solid var(--line);border-radius:99px;padding:6px 13px;background:var(--bg)}
+.ring i{font-style:normal;color:var(--dim)}
+</style>
+<section class="loop wrap">
+  <div class="eyebrow">Every month after the first</div>
+  <div class="box">
+    <h2>Steps 1 to 4 happen once. Then each client is a short loop.</h2>
+    <div class="ring"><span>AI drafts</span><i>→</i><span>You approve</span><i>→</i><span>It publishes</span><i>→</i><span>Report</span><i>↻</i></div>
+    <p>The card bills itself, the posts go out on their own, and your time goes to conversations and approvals.</p>
+  </div>
+</section>
+
 </body>
 </html>
