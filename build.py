@@ -37,6 +37,7 @@ PAGES = {
     "blog.html":          ("Blog · Digital Mondo", "Short, practical marketing tips for local businesses: Google and Maps, social media, reviews, AI search and seasonal ideas.", "resources"),
     "resources.html":     ("Guides & Free Tools · Digital Mondo", "Plain-English guides to Google reviews, your Google Business Profile, social media, websites and reaching visitors, plus free marketing tools.", "resources"),
     "health-check.html":  ("Free Marketing Health Check · Digital Mondo", "Sixteen quick questions score your Google, social media, reviews and website, with your three quickest wins and a plan that fits.", "checklist"),
+    "speed-check.html":   ("Free Website Speed Check · Digital Mondo", "Test how fast your website loads on a phone, with Google's scores explained in plain English.", "checklist"),
     "checklist.html":     ("Google Business Profile Checklist · Digital Mondo", "A free, interactive checklist to see how complete your Google Business Profile is.", "checklist"),
     "post-planner.html":  ("Free Social Media Post Planner · Digital Mondo", "Pick your type of business and how often you post, and get four weeks of social media post ideas with caption starters. Free.", "resources"),
     "review-cards.html":  ("Free Review QR Card Maker · Digital Mondo", "Make a printable counter card or business card with a QR code that takes customers straight to your Google review form. Free.", "resources"),
@@ -445,7 +446,7 @@ def service_page(sp):
     g = guides.BY_SLUG.get(sp["guide"]) if sp["guide"] else None
     guide = (f'<a class="sp-guide reveal" href="{g["slug"]}.html"><div class="ph">{{{{img:{g["photo"][0]}:480:{g["photo"][1]}}}}}</div>'
              f'<div><span class="g-tag">Free guide · {g["minutes"]} min read</span><h3>{esc(g["title"])}</h3><p>{esc(g["desc"])}</p><span class="g-go">Read the guide →</span></div></a>') if g else \
-            ('<a class="sp-guide reveal" href="contact.html#speed"><div class="ph">{{img:1460925895917-afdab827c52f:480:A laptop showing website analytics charts}}</div>'
+            ('<a class="sp-guide reveal" href="speed-check.html"><div class="ph">{{img:1460925895917-afdab827c52f:480:A laptop showing website analytics charts}}</div>'
              '<div><span class="g-tag">Free tool</span><h3>Check your website speed</h3><p>See how fast your site loads on a phone, scored by Google, in under a minute.</p><span class="g-go">Run the speed check →</span></div></a>')
     more = "".join(f'<a class="sp-other" href="{o["file"]}"><span class="g-tag">{o["tag"]}</span><b>{esc(o["short"])}</b><span class="g-go">From ${plans.BY_ID[o["id"]]["tiers"][0]["price"]}/mo →</span></a>' for o in others)
     return f"""<header class="page-head split sp-head">

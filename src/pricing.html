@@ -44,6 +44,14 @@
   body.print-quote main { padding-top: 0.3in; }
   body.print-quote section { padding: 0 !important; }
 }
+.extras .card { padding: 28px; }
+.extras h3 { font-size: 22px; margin-bottom: 8px; }
+.xl { list-style: none; padding: 0; margin: 0; }
+.xl li { display: grid; gap: 2px; padding: 12px 0; border-top: 1px solid var(--line); color: var(--ink); }
+.xl li::before { content: none !important; display: none !important; }
+.xl li:first-child { border-top: 0; }
+.xl b { font-size: 16px; color: var(--ink); font-weight: 600; }
+.xl span { color: var(--muted); font-size: 14.5px; }
 </style>
 
 <div class="offer"><div class="wrap"><b>Founding client offer</b><span>15% off your first 6 months for my first 3 clients.</span><a href="#builder">Build your plan →</a></div></div>
@@ -136,29 +144,22 @@
 <section>
   <div class="wrap">
     <div class="sec-head reveal">
-      <div><div class="eyebrow">Add-ons</div><h2 class="h2">Add what you need.</h2></div>
-      <p class="intro">Add any of these to a plan. I'll quote them alongside your plan after the audit.</p>
+      <div><div class="eyebrow">Extras</div><h2 class="h2">Add-ons and one-time projects.</h2></div>
+      <p class="intro">Quoted after your free audit, so you only pay for what you need.</p>
     </div>
-    <div class="g3 reveal">
-      <div class="card addon"><div><h3>Ad management</h3><p>Google or Meta ads with tracking and monthly tuning.</p></div><span class="q">Quoted</span></div>
-      <div class="card addon"><div><h3>Email newsletter</h3><p>A monthly email to your customer list.</p></div><span class="q">Quoted</span></div>
-      <div class="card addon"><div><h3>Extra location</h3><p>Add a second shop, clinic or property to any plan.</p></div><span class="q">Quoted</span></div>
-      <div class="card addon"><div><h3>Content day</h3><p>A half-day on site for a month of photos and short videos.</p></div><span class="q">Quoted</span></div>
-      <div class="card addon"><div><h3>Review cards</h3><p>Printed QR cards for your counter or tables.</p></div><span class="q">Quoted</span></div>
-      <div class="card addon"><div><h3>Lead follow-up</h3><p>Landing pages and instant replies for new inquiries.</p></div><span class="q">Quoted</span></div>
-    </div>
-  </div>
-</section>
-
-<section style="padding-top:0">
-  <div class="wrap">
-    <div class="eyebrow reveal">One-time projects</div>
-    <h2 class="h2 reveal" style="margin-bottom:36px">Start fresh.</h2>
-    <div class="g2 proj reveal">
-      <div class="card"><h3>Website build <small>Quoted per project</small></h3><p>Prefer to own your site outright? I'll build it for a one-time fee instead of a Website plan.</p></div>
-      <div class="card"><h3>Brand starter kit <small>Quoted per project</small></h3><p>Logo, colors, fonts and post templates so everything you publish looks consistent.</p></div>
-      <div class="card"><h3>Google profile setup <small>Quoted per project</small></h3><p>Claim, verify and fully build out your profile, then hand it to you or keep it on a plan.</p></div>
-      <div class="card"><h3>Social media refresh <small>Quoted per project</small></h3><p>New bios, highlights, templates and a first month of content to restart a quiet account.</p></div>
+    <div class="g2 extras reveal">
+      <div class="card"><h3>Add to any plan</h3><ul class="xl">
+        <li><b>Ad management</b><span>Google or Meta ads with tracking and monthly tuning</span></li>
+        <li><b>Email newsletter</b><span>A monthly email to your customer list</span></li>
+        <li><b>Extra location</b><span>A second shop, clinic or property on any plan</span></li>
+        <li><b>Content day</b><span>A half-day on site for a month of photos and short videos</span></li>
+        <li><b>Printed review cards</b><span>QR cards for your counter or tables</span></li>
+        <li><b>Lead follow-up</b><span>Landing pages and instant replies for new inquiries</span></li></ul></div>
+      <div class="card"><h3>One-time projects</h3><ul class="xl">
+        <li><b>Website build</b><span>Own your site outright for a one-time fee instead of a Website plan</span></li>
+        <li><b>Brand starter kit</b><span>Logo, colors, fonts and post templates</span></li>
+        <li><b>Google profile setup</b><span>Claimed, verified and fully built out</span></li>
+        <li><b>Social media refresh</b><span>New bios, highlights, templates and a first month of content</span></li></ul></div>
     </div>
   </div>
 </section>

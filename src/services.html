@@ -35,6 +35,14 @@
   .flow > div { border-right: 0; border-bottom: 1px solid var(--line); }
 }
 @media (max-width: 560px) { .svc .panels { grid-template-columns: 1fr; } }
+.addon-grid { display: grid; grid-template-columns: repeat(2, 1fr); gap: 18px; margin-top: 8px; }
+.ao { padding: 28px; display: flex; flex-direction: column; gap: 8px; scroll-margin-top: 100px; }
+.ao .num { font-size: 12.5px; font-weight: 700; letter-spacing: .14em; text-transform: uppercase; color: var(--steel); }
+.ao h3 { font-size: 24px; }
+.ao > p { color: var(--muted); }
+.ao .ticks { margin-top: 6px; }
+.ao .fine { font-size: 13.5px; color: var(--muted); margin-top: auto; padding-top: 8px; border-top: 1px solid var(--line); }
+@media (max-width: 760px) { .addon-grid { grid-template-columns: 1fr; } }
 </style>
 
 <header class="page-head split">
@@ -144,61 +152,17 @@
 
   <div class="addons-head reveal"><div class="eyebrow">Add-ons</div><h2 class="h2">Also available.</h2><p class="intro">Add these to any plan. I quote them after your free audit.</p></div>
 
-  <article class="svc reveal" id="ads">
-    <div>
-      <div class="num">ADD-ON · GET BOOKED</div>
-      <h2>Digital Advertising</h2>
-      <p class="lede">Targeted ads that put your offer in front of nearby customers who are ready to buy, with a budget you set.</p>
-      <div class="best"><b>Best for</b>Businesses with a clear offer that want faster results than organic content alone.</div>
-      <div class="where"><span class="chip">Google Ads</span><span class="chip">Facebook</span><span class="chip">Instagram</span></div>
-    </div>
-    <div class="panels">
-      <div class="card"><h3>Setup</h3><ul class="ticks"><li>Goals and budget plan</li><li>Audience and keyword targeting</li><li>Ad copy and creative</li><li>Call and form tracking</li></ul></div>
-      <div class="card"><h3>Every month</h3><ul class="ticks"><li>Bid and budget adjustments</li><li>New ad variations tested</li><li>Wasted spend cut</li><li>Cost per lead in your report</li></ul></div>
-      <div class="card wide"><h3>About ad spend</h3><p>Your ad budget is paid directly to Google or Meta from your own account. My fee covers managing the campaigns, so you always see exactly where every dollar goes.</p></div>
-    </div>
-  </article>
-
-  <article class="svc reveal" id="email">
-    <div>
-      <div class="num">ADD-ON · GET BOOKED</div>
-      <h2>Email Marketing</h2>
-      <p class="lede">Stay in touch with past customers and turn first-time visitors into regulars with friendly, useful emails.</p>
-      <div class="best"><b>Best for</b>Businesses with repeat customers: restaurants, salons, hotels, retail and clinics.</div>
-      <div class="where"><span class="chip">Newsletters</span><span class="chip">Automations</span></div>
-    </div>
-    <div class="panels">
-      <div class="card"><h3>Setup</h3><ul class="ticks"><li>Email platform and branded template</li><li>Sign-up forms and in-store QR codes</li><li>Welcome email series</li></ul></div>
-      <div class="card"><h3>Every month</h3><ul class="ticks"><li>Newsletter written and designed</li><li>Seasonal offers and reminders</li><li>Open and click results reported</li></ul></div>
-    </div>
-  </article>
-
-  <article class="svc reveal" id="leads">
-    <div>
-      <div class="num">ADD-ON · GET BOOKED</div>
-      <h2>Lead Generation</h2>
-      <p class="lede">Find people who need what you offer and make it easy for them to become appointments, quotes and sales.</p>
-      <div class="best"><b>Best for</b>Contractors, real estate, wellness practices and B2B services that rely on inquiries.</div>
-      <div class="where"><span class="chip">Landing pages</span><span class="chip">Forms</span><span class="chip">Follow-up</span></div>
-    </div>
-    <div class="panels">
-      <div class="card"><h3>What I build</h3><ul class="ticks"><li>Offer-focused landing pages</li><li>Quote and booking forms</li><li>Lead tracking in a simple CRM</li></ul></div>
-      <div class="card"><h3>What I manage</h3><ul class="ticks"><li>Instant follow-up messages</li><li>Lead quality review</li><li>Leads and bookings reported monthly</li></ul></div>
-    </div>
-  </article>
-
-  <article class="svc reveal" id="ai-content">
-    <div>
-      <div class="num">HOW I WORK</div>
-      <h2>AI-Powered Marketing</h2>
-      <p class="lede">I use modern AI tools to research, draft and analyze faster, then review every piece by hand so it's accurate and sounds like you.</p>
-      <div class="best"><b>Best for</b>Every client. It's how I keep quality high and prices fair.</div>
-    </div>
-    <div class="panels">
-      <div class="card"><h3>Where AI helps</h3><ul class="ticks"><li>Content ideas and first drafts</li><li>Competitor and keyword research</li><li>Report summaries</li></ul></div>
-      <div class="card"><h3>Where people decide</h3><ul class="ticks"><li>Final wording and brand voice</li><li>Fact-checking every claim</li><li>What gets published</li></ul></div>
-    </div>
-  </article>
+  <div class="addon-grid reveal">
+    <div class="card ao" id="ads"><span class="num">Add-on</span><h3>Digital Advertising</h3><p>Google and Meta ads that put your offer in front of nearby customers who are ready to buy.</p>
+      <ul class="ticks"><li>Targeting, ad copy and creative</li><li>Monthly tuning to cut wasted spend</li><li>Cost per lead reported every month</li></ul>
+      <p class="fine">Your ad budget is paid directly to Google or Meta from your own account; my fee covers managing it.</p></div>
+    <div class="card ao" id="email"><span class="num">Add-on</span><h3>Email Marketing</h3><p>Friendly, useful emails that turn first-time visitors into regulars.</p>
+      <ul class="ticks"><li>Branded template and sign-up forms</li><li>Welcome series for new subscribers</li><li>A monthly newsletter, written and sent</li></ul></div>
+    <div class="card ao" id="leads"><span class="num">Add-on</span><h3>Lead Generation</h3><p>Landing pages and fast follow-up that turn inquiries into appointments and quotes.</p>
+      <ul class="ticks"><li>Offer-focused landing pages and forms</li><li>Instant replies to new inquiries</li><li>Leads and bookings tracked monthly</li></ul></div>
+    <div class="card ao" id="ai-content"><span class="num">How I work</span><h3>AI-assisted, people-approved</h3><p>AI speeds up research, drafts and reports. Every word is reviewed by me before anything is published.</p>
+      <ul class="ticks"><li>Faster ideas and first drafts</li><li>Every claim fact-checked</li><li>Your voice, approved by you</li></ul></div>
+  </div>
 
   
 
